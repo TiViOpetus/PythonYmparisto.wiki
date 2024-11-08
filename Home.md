@@ -14,6 +14,10 @@ identityCheck2.py | Henkilötunnusten tarkistus ja iän laskenta
 sound.py | Sovelluksen äänet
 dataBase.py | Tietokantayhteydet
 
+Kirjastojen ja moduulien riippuvuudet ilmenevät seuraavasta kaaviosta. Vihreä väri tarkoittaa valmista kirjastoa. Sininen on itse koodattu moduuli ja violetti on QtDesignerilla luotu käyttöliittymätiedosto.
+
+![Kirjastojen ja moduulien riippuvuudet](https://github.com/TiViOpetus/PythonYmparisto/blob/dev-code128B/Docs/Pictures/Riippuvuudet.drawio.png)
+
 ## Tarvittavat kirjastot
 Sovellus käyttää sekä Pythonin sisäisiä kirjastoja että erikseen ladattavia ulkoisia kirjastoja. Tärkeimmät ulkoiset kirjastot ovat `PyQt6`
 
