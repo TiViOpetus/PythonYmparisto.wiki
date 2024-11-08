@@ -19,6 +19,15 @@ Kirjastojen ja moduulien riippuvuudet ilmenevät seuraavasta kaaviosta. Vihreä 
 ![Kirjastojen ja moduulien riippuvuudet](https://github.com/TiViOpetus/PythonYmparisto/blob/dev-code128B/Docs/Pictures/Riippuvuudet.drawio.png)
 
 ## Tarvittavat kirjastot
-Sovellus käyttää sekä Pythonin sisäisiä kirjastoja että erikseen ladattavia ulkoisia kirjastoja. Tärkeimmät ulkoiset kirjastot ovat `PyQt6`
+Sovellus käyttää sekä Pythonin sisäisiä kirjastoja että erikseen ladattavia ulkoisia kirjastoja. Tärkeimmät ulkoiset kirjastot ovat `PyQt6` käyttöliittymään ja `psycopg2` tietokantayhteyksiin.
 
 > :reminder_ribbon: Muista aina, kun lisäät ulkoisen kirjaston `pip install`-komennolla, päivitää myös `reqiremensts.txt` tiedosto komenolla `pip freeze > requirements.txt`.
+
+# Dokumentaatio ja muut lähteet
+
+Seuraavassa taulukossa on joitakin sivustoja ja repositorioita, joista löytyy tietoa käytettävistä työkaluista
+
+| Linkki | Sisältö |
+|---|---|
+https://www.riverbankcomputing.com/software/pyqt/ | PyQt:n viralliset sivut
+https://github.com/MikaVainio/hirvigui/wiki | Harjoitus, jossa metsästysseuralle rakennettiin PyQt-sovellus ja tietokantayhteys
