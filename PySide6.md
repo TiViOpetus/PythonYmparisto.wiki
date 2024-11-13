@@ -35,7 +35,7 @@ Käyttöliittymätiedoston avulla voidaan luoda sovellus seuraavan koodin avulla
 
 # KIRJASTOJEN JA MODUULIEN LATAUKSET
 # ----------------------------------
-import os # Tarvitaan mm. hakemistopolkujen käsittelyy
+import os # Tarvitaan mm. hakemistopolkujen käsittelyyn
 import sys # Tarvitaan sovelluksen argumenttien käsittelyyn
 from PySide6 import QtCore, QtGui, QtWidgets # Tärkeimmät Qt:n moduulit
 from PySide6.QtUiTools import QUiLoader # Tarvitaan käyttöliittymätiedoston lataamiseen
