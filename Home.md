@@ -17,6 +17,7 @@ dataBase.py | Tietokantayhteydet
 Kirjastojen ja moduulien riippuvuudet ilmenevät seuraavasta kaaviosta. Vihreä väri tarkoittaa valmista kirjastoa. Sininen on itse koodattu moduuli ja violetti on QtDesignerilla luotu käyttöliittymätiedosto.
 
 ![Kirjastojen ja moduulien riippuvuudet](https://github.com/TiViOpetus/PythonYmparisto/blob/dev-code128B/Docs/Pictures/Riippuvuudet.drawio.png)
+
 _Kuvassa sovelluksen riippuvuusmalli. PyQt6-kirjasto on korvattu lopullisessa versiossa **PySide6**-kirjastolla._
 
 ## Tarvittavat kirjastot
