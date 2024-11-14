@@ -300,7 +300,7 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         # OHJELMOIDUT SIGNAALIT
         # ---------------------
         
-        # Kun Tulosta painiketta on klikattu, kutsutaan updatePrintedLabel-metodia
+        # Kun Tulosta-painiketta on klikattu, kutsutaan updatePrintedLabel-metodia
         self.ui.tulostaPushButton.clicked.connect(self.updatePrintedLabel)
    
    
