@@ -267,13 +267,13 @@ class Ui_MainWindow(object):
         self.pushButton.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
         self.pushButton_2.setText(QCoreApplication.translate("MainWindow", u"Tulosta", None))
 ```
-## Koodin suojaaminen ylikirjoittamiselta
-Kun käytetään Python-koodiksi käännettyjä `.ui`-tiedostoja vaarana on se, että oma koodi tulee ylikirjoitetuksi aina käyttöliittymää päivitetettäessä. VisualStudio Code -laajennus `Qt for Python` luo aina uuden python-käyttöliittymän, kun `.ui`-tiedosto tallennetaan QtDesignerissa. Tästä syystä oma koodi ja automaattisesti luotu koodi kannattaa eriyttää. Seuraavassa esimerkissä näin on tehty:
+### Koodin suojaaminen ylikirjoittamiselta
+Kun käytetään Python-koodiksi käännettyjä `.ui`-tiedostoja vaarana on se, että oma koodi tulee ylikirjoitetuksi aina käyttöliittymää päivitetettäessä. VisualStudio Code -laajennus `Qt for Python` luo aina uuden python-käyttöliittymän, kun `.ui`-tiedosto tallennetaan QtDesignerissa. Laajennus nimeää käännetyn tiedoston `_ui.py`-päätteellä. Tästä syystä oma koodi ja automaattisesti luotu koodi kannattaa eriyttää. Seuraavassa esimerkissä näin on tehty määrittelemällä pääikkunann luokalle ominaisuus `ui`, jonka sisällä on käännetyn käyttöliittymän elementit ja valmiit toiminnot:
 
 ```python
 # PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
-# KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (MainWindow.py)
-# =====================================================
+# KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (mainwindow_ui.py)
+# ========================================================
 
 # KIRJASTOJEN JA MODUULIEN LATAUKSET
 # ----------------------------------
