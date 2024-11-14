@@ -174,4 +174,152 @@ window.show()
 # Käynnistetään sovellus ja tapahtumienkäsittelijä
 app.exec()
 ```
- 
+Seuraavassa esimerkissä on kokonainen Pythoniksi käännetty käyttöliittymä, jossa on signal-slot-rakenne ja tyylimääritys sekä lisättyjä kommenneja:
+
+```python
+# -*- coding: utf-8 -*-
+
+################################################################################
+## Form generated from reading UI file 'mainWindow.ui'
+##
+## Created by: Qt User Interface Compiler version 6.8.0
+##
+## WARNING! All changes made in this file will be lost when recompiling UI file!
+################################################################################
+
+from PySide6.QtCore import (QCoreApplication, QDate, QDateTime, QLocale,
+    QMetaObject, QObject, QPoint, QRect,
+    QSize, QTime, QUrl, Qt)
+from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
+    QFont, QFontDatabase, QGradient, QIcon,
+    QImage, QKeySequence, QLinearGradient, QPainter,
+    QPalette, QPixmap, QRadialGradient, QTransform)
+from PySide6.QtWidgets import (QApplication, QLabel, QLineEdit, QMainWindow,
+    QMenuBar, QPushButton, QSizePolicy, QStatusBar,
+    QWidget)
+
+class Ui_MainWindow(object):
+
+    # Luodaan pääikkuna
+    def setupUi(self, MainWindow):
+        if not MainWindow.objectName():
+            MainWindow.setObjectName(u"MainWindow")
+        MainWindow.resize(800, 600)
+
+        # Määritellään päävimpain, jonka sisälle muut vimpaimet sijoitetaan
+        self.centralwidget = QWidget(MainWindow)
+        self.centralwidget.setObjectName(u"centralwidget")
+
+        # Määritellään käyttöliittymäelementit päävimpaimen sisälle
+        self.lineEdit = QLineEdit(self.centralwidget)
+        self.lineEdit.setObjectName(u"lineEdit")
+        self.lineEdit.setGeometry(QRect(20, 20, 113, 20))
+        self.label = QLabel(self.centralwidget)
+        self.label.setObjectName(u"label")
+        self.label.setGeometry(QRect(30, 80, 111, 16))
+        self.pushButton = QPushButton(self.centralwidget)
+        self.pushButton.setObjectName(u"pushButton")
+        self.pushButton.setGeometry(QRect(160, 20, 75, 23))
+        self.pushButton_2 = QPushButton(self.centralwidget)
+        self.pushButton_2.setObjectName(u"pushButton_2")
+        self.pushButton_2.setGeometry(QRect(270, 20, 75, 23))
+
+        # Tehdään oletusfontista poikkeava fonttiasetus
+        font = QFont()
+        font.setFamilies([u"MV Boli"])
+        font.setPointSize(10)
+        font.setBold(False)
+
+        # Käytetään fonttiasetusta painikkeessa
+        self.pushButton_2.setFont(font)
+
+        # Määritellään painikkeen tyyliasetukset
+        self.pushButton_2.setStyleSheet(u"background-color: rgb(202, 119, 71);")
+
+        # Asetetaan pääikkunan päävimpain
+        MainWindow.setCentralWidget(self.centralwidget)
+
+        # Määritellään valikko- ja tilarivit
+        self.menubar = QMenuBar(MainWindow)
+        self.menubar.setObjectName(u"menubar")
+
+        # Luodaan tyhjä valikkorivi
+        self.menubar.setGeometry(QRect(0, 0, 800, 21))
+        MainWindow.setMenuBar(self.menubar)
+
+        # Luodaan tilarivi
+        self.statusbar = QStatusBar(MainWindow)
+        self.statusbar.setObjectName(u"statusbar")
+        MainWindow.setStatusBar(self.statusbar)
+
+        # Kutsutaan metodia, joka muodostaa 8 bittiset elementtien nimet
+        self.retranslateUi(MainWindow)
+
+        # Määritellään signaali, joka annetaan kun tekstikenttää "lineEdit" muokataan
+        self.lineEdit.textChanged.connect(self.label.setText)
+
+        QMetaObject.connectSlotsByName(MainWindow)
+
+    # Metodi elementtien nimien muuttamiseksi Unicode -> UTF-8
+    def retranslateUi(self, MainWindow):
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
+        self.label.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
+        self.pushButton.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
+        self.pushButton_2.setText(QCoreApplication.translate("MainWindow", u"Tulosta", None))
+```
+## Koodin suojaaminen ylikirjoittamiselta
+Kun käytetään Python-koodiksi käännettyjä `.ui`-tiedostoja vaarana on se, että oma koodi tulee ylikirjoitetuksi aina käyttöliittymää päivitetettäessä. VisualStudio Code -laajennus `Qt for Python` luo aina uuden python-käyttöliittymän, kun `.ui`-tiedosto tallennetaan QtDesignerissa. Tästä syystä oma koodi ja automaattisesti luotu koodi kannattaa eriyttää. Seuraavassa esimerkissä näin on tehty:
+
+```python
+# PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
+# KÄÄNNETYSTÄ KÄYTTÖLIITTYMÄTIEDOSTOSTA (MainWindow.py)
+# =====================================================
+
+# KIRJASTOJEN JA MODUULIEN LATAUKSET
+# ----------------------------------
+import os # Polkumääritykset
+import sys # Käynnistysargumentit
+
+from PySide6 import QtWidgets # Qt-vimpaimet
+from mainWindow_ui import Ui_MainWindow # Käännetyn käyttöliittymän luokka
+
+# Määritellään luokka, joka perii QMainWindow- ja Ui_MainWindow-luokan
+class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
+    """A class for creating main window for the application"""
+    
+    # Määritellään olionmuodostin ja kutsutaan yliluokkien muodostimia
+    def __init__(self):
+        super().__init__()
+
+        # Luodaan käyttöliittymä konvertoidun tiedoston perusteella MainWindow:n ui-ominaisuudeksi. Tämä suojaa lopun MainWindow-olion ylikirjoitukselta, kun ui-tiedostoa päivitetään
+        self.ui = Ui_MainWindow()
+
+        # Kutsutaan käyttöliittymän muodostusmetodia setupUi
+        self.ui.setupUi(self)
+
+        # OHJELMOIDUT SIGNAALIT
+        # ---------------------
+        
+        # Kun Tulosta painiketta on klikattu, kutsutaan updatePrintedLabel-metodia
+        self.ui.tulostaPushButton.clicked.connect(self.updatePrintedLabel)
+   
+   
+    # OHJELMOIDUT SLOTIT
+    # ------------------
+
+    # Muutetaan tulostettuLabel:n sisältö: teksti ja väri
+    def updatePrintedLabel(self):
+        self.ui.tulostettuLabel.setText('Tulostettu')
+        self.ui.tulostettuLabel.setStyleSheet(u"color: rgb(0, 255, 0);")
+
+
+# Luodaan sovellus
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan objekti pääikkunalle ja tehdään siitä näkyvä
+window = MainWindow()
+window.show()
+
+# Käynnistetään sovellus ja tapahtumienkäsittelijä
+app.exec()
+```
