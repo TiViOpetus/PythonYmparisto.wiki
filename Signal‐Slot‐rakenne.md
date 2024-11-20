@@ -1,0 +1,5 @@
+# Tapahtumien käsittely
+Useimmat graafiset käyttöliittymät perustuvat **Event Loop**-malliin. Sovelluksen suorittaminen käynnistää hiiren ja näppäimistön käyttöä seuraavan ikuisen silmukan. Kun käyttäjä tekee hiirellä, näppäimistöllä tai jollain muulla syöttölaitteella jonkin toiminnon, Event Loop rekisteröi sen. Tyypillisiä tapahtumia ovat hiiren painikkeen painamiset tai näppäimistön käyttäminen jonkin käyttöliittymäelementin (QtWidget) yhteydessä. Ohjelmoija voi määritellä tapahtuman lähettämään ns. **signaalin**, johon ohjelma voi reagoida suorittamalla jonkin toiminnon. Toiminto määritellään ns. **slotin** avulla. Käytännössä slot on metodi, jonka suorituksen signaali käynnistää. Seuraavassa esimerkissä on ääritelty signaali, joka annetaan silloin, kun QlineEdit-vimpaimesta poistutaan muokkauksen päätteeksi:
+````python
+self.firstNameLineEdit.edit
+```
