@@ -34,6 +34,8 @@ def beautifyLineEdit(self, element):
 ```
 Koodia voi tarvittaessa lyhentää kirjoittamalla agenttimetodin anonyyminä funktiona signaalin määritykseen:
 
+![Lambda välittäjänä signal-slot-rakenteessa](https://github.com/TiViOpetus/PythonYmparisto/blob/dev-code128B/Docs/Pictures/SignalSlotLambda.drawio.png)
+
 ```python
   self.lastNameLineEdit.editingFinished.connect(lambda: self.beautifyElement(self.firstNameLineEdit))
 ```
